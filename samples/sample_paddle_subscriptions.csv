@@ -1,0 +1,13 @@
+subscription_id,customer_id,status,price_id,product_id,plan,scheduled_change_action,scheduled_change_effective_at,updated_at,recurring_amount,currency
+sub_01HABC0001,cus_01HABC0001,active,pri_029_monthly,product_pro_monthly,pro,,,2026-12-10T08:00:00Z,29.00,USD
+sub_01HDEF0002,cus_01HDEF0002,canceled,pri_029_monthly,product_pro_monthly,pro,cancel,2026-12-01T00:00:00Z,2026-12-01T00:05:00Z,29.00,USD
+sub_01HGHI0003,cus_01HGHI0003,active,pri_029_monthly,product_pro_monthly,pro,,,2026-12-08T12:00:00Z,29.00,USD
+sub_01HJKL0004,cus_01HJKL0004,trialing,pri_019_monthly,product_starter_monthly,starter,,,2026-12-15T09:00:00Z,19.00,USD
+sub_01HMNO0005,cus_01HMNO0005,past_due,pri_049_monthly,product_business_monthly,business,,,2026-12-05T14:00:00Z,49.00,USD
+sub_01HPQR0006,cus_01HPQR0006,active,pri_029_monthly,product_pro_monthly,pro,,,2026-12-02T10:00:00Z,29.00,USD
+sub_01HSTU0007,cus_01HSTU0007,active,pri_019_monthly,product_starter_monthly,starter,,,2026-12-03T11:00:00Z,19.00,USD
+sub_01HVWX0008,cus_01HVWX0008,paused,pri_029_monthly,product_pro_monthly,pro,pause,2026-12-11T00:00:00Z,2026-12-04T08:00:00Z,29.00,USD
+sub_01HYZA0009,cus_01HYZA0009,canceled,pri_019_monthly,product_starter_monthly,starter,cancel,2026-12-12T00:00:00Z,2026-12-04T09:00:00Z,19.00,USD
+sub_01HBCD0010,cus_01HBCD0010,active,pri_049_monthly,product_business_monthly,business,,,2026-12-06T15:00:00Z,49.00,USD
+sub_01HEFG0011,cus_01HEFG0011,active,pri_019_monthly,product_starter_monthly,starter,,,2026-12-07T16:00:00Z,19.00,USD
+sub_01HIJK0012,cus_01HIJK0012,active,pri_029_monthly,product_pro_monthly,pro,,,2026-12-20T09:57:00Z,29.00,USD

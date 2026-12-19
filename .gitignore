@@ -1,0 +1,18 @@
+# Local outputs and real exports — never commit customer data
+*.real.csv
+*.private.csv
+exports/
+out/
+report.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
