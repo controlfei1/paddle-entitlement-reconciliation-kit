@@ -1,0 +1,8 @@
+subscription_id,customer_id,customer_email,status,product_name,plan,renews_at,ends_at,cancelled,payment_method,updated_at,recurring_amount,currency
+LS-1001,cust_ls_01,alice@example.test,active,Pro Monthly,pro,2027-01-05T00:00:00Z,,false,card,2026-12-10T08:00:00Z,29.00,USD
+LS-1002,cust_ls_02,bob@example.test,active,Pro Monthly,pro,2027-01-12T00:00:00Z,,false,card,2026-12-11T08:00:00Z,29.00,USD
+LS-1003,cust_ls_03,carol@example.test,on_trial,Starter Monthly,starter,2026-12-28T00:00:00Z,,false,card,2026-12-12T08:00:00Z,19.00,USD
+LS-1004,cust_ls_04,dave@example.test,active,Pro Monthly,pro,2027-01-03T00:00:00Z,,false,card,2026-12-13T08:00:00Z,29.00,USD
+LS-1005,cust_ls_05,erin@example.test,cancelled,Starter Monthly,starter,,2026-12-01T00:00:00Z,true,card,2026-12-01T00:05:00Z,19.00,USD
+LS-1006,cust_ls_06,frank@example.test,active,Pro Monthly,pro,2027-01-20T00:00:00Z,,false,paypal,2026-12-14T08:00:00Z,29.00,USD
+LS-1007,cust_ls_07,grace@example.test,active,Starter Monthly,starter,2027-01-08T00:00:00Z,,false,card,2026-12-15T08:00:00Z,19.00,USD

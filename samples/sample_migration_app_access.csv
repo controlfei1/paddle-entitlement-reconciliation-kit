@@ -1,0 +1,10 @@
+user_id,subscription_id,access,plan,updated_at
+usr_a,DEST-2001,true,pro,2026-12-16T09:01:00Z
+usr_b,DEST-2002,true,pro,2026-12-16T09:06:00Z
+usr_c,LS-1003,false,starter,2026-12-12T08:05:00Z
+usr_d,DEST-2003,false,pro,2026-12-16T09:11:00Z
+usr_e,DEST-2004,true,starter,2026-12-16T09:16:00Z
+usr_f,LS-1006,true,pro,2026-12-14T08:05:00Z
+usr_g,DEST-2005,true,starter,2026-12-16T09:21:00Z
+usr_g2,DEST-2006,true,starter,2026-12-16T09:26:00Z
+usr_h,DEST-2007,true,pro,2026-12-16T09:31:00Z

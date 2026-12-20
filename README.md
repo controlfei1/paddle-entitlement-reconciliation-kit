@@ -63,6 +63,66 @@ Run the tests:
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
+## Lemon Squeezy migration reconciliation
+
+Lemon Squeezy stops processing payments (including renewals) on **March 31, 2027**. While you run the old and new billing systems in parallel, a subscriber can be missed, imported twice, or keep access after it lapses.
+
+`scripts/reconcile_migration.py` compares three CSV exports:
+
+- `--source`: Lemon Squeezy subscriptions export
+- `--destination`: new provider subscriptions export (Paddle / Polar / Creem / Stripe)
+- `--access`: your app access export
+
+```bash
+python3 scripts/reconcile_migration.py \
+  --source samples/sample_lemonsqueezy_subscriptions.csv \
+  --destination samples/sample_destination_subscriptions.csv \
+  --access samples/sample_migration_app_access.csv
+```
+
+Sample output: **3 critical findings, 4 warnings** across 7 Lemon Squeezy subscriptions, 7 destination rows and 9 app rows.
+
+Finding types:
+
+| Type | Meaning |
+|---|---|
+| `missing_in_destination` | Still running in Lemon Squeezy, no destination subscription |
+| `duplicate_active` | More than one active destination subscription for the same customer |
+| `cancelled_imported_active` | Cancelled/expired in Lemon Squeezy but active again in the destination |
+| `renewal_date_shifted` | Destination period end differs from `renews_at` by more than `--tolerance-days` (default 3) |
+| `access_gap` | Destination active, app access missing or `false` |
+| `paypal_without_destination` | PayPal subscriber still running with no destination |
+| `destination_not_in_source` | Destination subscription not found in the Lemon Squeezy export |
+
+The 8-point migration checklist is in [`migration-checklist.md`](migration-checklist.md).
+
+### Migration CSV format
+
+**Source (`--source`)** — Lemon Squeezy subscriptions export:
+
+| Column | Notes |
+|---|---|
+| `subscription_id` | Lemon Squeezy subscription ID |
+| `customer_email` | Used for matching when `migrated_from` is not set |
+| `status` | `active`, `on_trial`, `past_due`, `paused`, `cancelled`, `expired`, ... |
+| `plan` | Optional plan name |
+| `renews_at` | ISO-8601; compared with destination `current_period_end` |
+| `ends_at` | ISO-8601; for cancelled subscriptions |
+| `payment_method` | `paypal` triggers `paypal_without_destination` when unmigrated |
+
+**Destination (`--destination`)**:
+
+| Column | Notes |
+|---|---|
+| `subscription_id` | New provider subscription ID |
+| `customer_email` | Matching key |
+| `status` | `active`, `trialing`, `past_due`, ... |
+| `plan` | Optional |
+| `current_period_end` | ISO-8601 |
+| `migrated_from` | Optional Lemon Squeezy subscription ID this row was imported from |
+
+**App access (`--access`)**: `user_id`, `subscription_id`, `access` (`true`/`false`), `plan`, `updated_at`.
+
 ## Input CSV format
 
 Both inputs are flat CSV files with a header row.
@@ -115,15 +175,21 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 ├── README.md
 ├── LICENSE
 ├── checklist.md
+├── migration-checklist.md
 ├── field-card.md
 ├── sample-report.md
 ├── samples/
-│   ├── sample_paddle_subscriptions.csv   # fictional
-│   └── sample_app_access.csv             # fictional
+│   ├── sample_paddle_subscriptions.csv          # fictional
+│   ├── sample_app_access.csv                    # fictional
+│   ├── sample_lemonsqueezy_subscriptions.csv    # fictional
+│   ├── sample_destination_subscriptions.csv     # fictional
+│   └── sample_migration_app_access.csv          # fictional
 ├── scripts/
-│   └── reconcile.py
+│   ├── reconcile.py
+│   └── reconcile_migration.py
 └── tests/
-    └── test_reconcile.py
+    ├── test_reconcile.py
+    └── test_reconcile_migration.py
 ```
 
 ## Limits and disclaimer
@@ -141,6 +207,7 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 - Paddle active subscription, no access: https://mor-access-check.pages.dev/paddle-active-subscription-no-access
 - Paddle webhook 200 but not unlocked: https://mor-access-check.pages.dev/paddle-webhook-200-not-unlocked
 - Polar benefit not granted: https://mor-access-check.pages.dev/polar-benefit-not-granted
+- Lemon Squeezy migration reconciliation ($149 one-time): https://mor-access-check.pages.dev/sample-report#migration (see `migration-checklist.md` in this repo for the 8 checks)
 
 ## License
 
