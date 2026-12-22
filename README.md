@@ -7,6 +7,7 @@ A small, **read-only, local** toolkit for indie SaaS teams that sell subscriptio
 - Standard-library Python 3 only.
 - Your CSV exports never leave your machine.
 
+> **Free browser tool (no install, no upload):** https://mor-access-check.pages.dev/tool  
 > **Free 10-point checklist:** https://mor-access-check.pages.dev/checklist  
 > **Fictional sample report:** https://mor-access-check.pages.dev/sample-report
 
@@ -61,6 +62,8 @@ Run the tests:
 
 ```bash
 python3 -m unittest discover -s tests -p "test_*.py"
+# Optional: check the browser tool against the same fictional sample (requires Node.js)
+node tests/test_tool.mjs
 ```
 
 ## Lemon Squeezy migration reconciliation
@@ -94,7 +97,7 @@ Finding types:
 | `paypal_without_destination` | PayPal subscriber still running with no destination |
 | `destination_not_in_source` | Destination subscription not found in the Lemon Squeezy export |
 
-The 8-point migration checklist is in [`migration-checklist.md`](migration-checklist.md).
+The 8-point migration checklist is in [`migration-checklist.md`](migration-checklist.md), and the web version is at https://mor-access-check.pages.dev/lemonsqueezy-migration-checklist.
 
 ### Migration CSV format
 
@@ -189,7 +192,8 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 │   └── reconcile_migration.py
 └── tests/
     ├── test_reconcile.py
-    └── test_reconcile_migration.py
+    ├── test_reconcile_migration.py
+    └── test_tool.mjs                            # optional Node check for the browser tool
 ```
 
 ## Limits and disclaimer
@@ -202,12 +206,14 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 
 ## From the same project
 
+- Free browser tool (runs locally in the page, no upload): https://mor-access-check.pages.dev/tool
 - Free checklist: https://mor-access-check.pages.dev/checklist
 - Fictional sample report: https://mor-access-check.pages.dev/sample-report
 - Paddle active subscription, no access: https://mor-access-check.pages.dev/paddle-active-subscription-no-access
 - Paddle webhook 200 but not unlocked: https://mor-access-check.pages.dev/paddle-webhook-200-not-unlocked
 - Polar benefit not granted: https://mor-access-check.pages.dev/polar-benefit-not-granted
-- Lemon Squeezy migration reconciliation ($149 one-time): https://mor-access-check.pages.dev/sample-report#migration (see `migration-checklist.md` in this repo for the 8 checks)
+- Lemon Squeezy migration: 8 checks: https://mor-access-check.pages.dev/lemonsqueezy-migration-checklist
+- Lemon Squeezy migration reconciliation ($149 one-time): https://mor-access-check.pages.dev/lemonsqueezy-migration-checklist (see `migration-checklist.md` in this repo for the 8 checks)
 
 ## License
 
