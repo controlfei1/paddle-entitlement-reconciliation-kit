@@ -212,6 +212,8 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 - Paddle active subscription, no access: https://mor-access-check.pages.dev/paddle-active-subscription-no-access
 - Paddle webhook 200 but not unlocked: https://mor-access-check.pages.dev/paddle-webhook-200-not-unlocked
 - Polar benefit not granted: https://mor-access-check.pages.dev/polar-benefit-not-granted
+- Creem subscription active, no access: https://mor-access-check.pages.dev/creem-subscription-active-no-access
+- Paddle paused / past_due access policy: https://mor-access-check.pages.dev/paddle-paused-past-due-access
 - Lemon Squeezy migration: 8 checks: https://mor-access-check.pages.dev/lemonsqueezy-migration-checklist
 - Lemon Squeezy migration reconciliation ($149 one-time): https://mor-access-check.pages.dev/lemonsqueezy-migration-checklist (see `migration-checklist.md` in this repo for the 8 checks)
 
