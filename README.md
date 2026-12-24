@@ -212,6 +212,7 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 - Paddle active subscription, no access: https://mor-access-check.pages.dev/paddle-active-subscription-no-access
 - Paddle webhook 200 but not unlocked: https://mor-access-check.pages.dev/paddle-webhook-200-not-unlocked
 - Polar benefit not granted: https://mor-access-check.pages.dev/polar-benefit-not-granted
+- Polar webhook 403 / signature verification: https://mor-access-check.pages.dev/polar-webhook-signature-403
 - Paddle webhook has no user ID (custom_data): https://mor-access-check.pages.dev/paddle-custom-data-missing-user-id
 - Creem subscription active, no access: https://mor-access-check.pages.dev/creem-subscription-active-no-access
 - Paddle paused / past_due access policy: https://mor-access-check.pages.dev/paddle-paused-past-due-access
