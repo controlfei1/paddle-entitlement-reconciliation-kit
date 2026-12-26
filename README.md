@@ -216,6 +216,8 @@ See [`checklist.md`](checklist.md), or read the interactive version at https://m
 - Paddle webhook signature verification failed: https://mor-access-check.pages.dev/paddle-webhook-signature-verification-failed
 - Paddle webhook has no user ID (custom_data): https://mor-access-check.pages.dev/paddle-custom-data-missing-user-id
 - Creem subscription active, no access: https://mor-access-check.pages.dev/creem-subscription-active-no-access
+- Creem webhook signature verification failed: https://mor-access-check.pages.dev/creem-webhook-signature-verification-failed
+- All guides index: https://mor-access-check.pages.dev/guides
 - Paddle paused / past_due access policy: https://mor-access-check.pages.dev/paddle-paused-past-due-access
 - Read-only audits and pricing ($49 / $149): https://mor-access-check.pages.dev/services
 - Lemon Squeezy migration: 8 checks: https://mor-access-check.pages.dev/lemonsqueezy-migration-checklist
